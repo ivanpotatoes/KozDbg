@@ -178,6 +178,10 @@ For [bug reports](https://github.com/ivanpotatoes/KozDbg/issues), include the de
 - [VMProtect 3.9.4 anti-debug analysis](https://ivankozlovsky.com/blog/vmprotect-394-anti-debug-analysis)
 - [VMProtect 3.10.1 anti-debug analysis](https://ivankozlovsky.com/blog/vmprotect-3101-anti-debug-analysis)
 
+## Educational use
+
+This project is intended for education and authorized research only. Use it only with your own software or with the owner's explicit permission. It is not intended for cracking or redistributing third-party software, bypassing licenses, DRM or anti-cheat systems, or gaining unauthorized access.
+
 ---
 
 **Ivan Kozlovsky** · [Website](https://ivankozlovsky.com) · [Email](mailto:contact@ivankozlovsky.com) · [PGP](https://ivankozlovsky.com/pgp.asc)
