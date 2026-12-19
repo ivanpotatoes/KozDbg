@@ -169,10 +169,12 @@ static bool gateReturn(){
   }else if(call.kind==1&&self(call.args[0])&&static_cast<int32_t>(status)>=0){
    if(call.args[1]==7&&on(1)&&call.args[3]==4){
     if(!write(call.args[2],uint32_t(0)))return false;gatePortSeen=true;++hits[1];
-   }else if(call.args[1]==0x1e&&on(2)&&call.args[3]==4){
+   }else if(call.args[1]==0x1e&&on(2)&&(call.args[3]==4||call.args[3]==8)){
     // The real marshaller has already performed ReturnLength validation and
-    // its overlapping write. Preserve that write when both pointers alias.
+    // its overlapping write. Preserve either DWORD if ReturnLength points
+    // inside the output, including the second DWORD of an eight-byte query.
     if(call.args[4]!=call.args[2]&&!write(call.args[2],uint32_t(0)))return false;
+    if(call.args[3]==8&&call.args[4]!=call.args[2]+4&&!write(call.args[2]+4,uint32_t(0)))return false;
     if(!write(slot,uint32_t(0xc0000353)))return false;status=0xc0000353;gateObjectSeen=true;++hits[2];
    }else if(call.args[1]==0x1f&&on(2)&&call.args[3]==4){
     if(!write(call.args[2],uint32_t(1)))return false;++hits[2];

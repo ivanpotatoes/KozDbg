@@ -6,7 +6,7 @@
 
 **VMProtect anti-anti-debug for x64dbg and x32dbg**
 
-Tested up to VMProtect **3.12.0 on x64** and **3.10.1 on x32**. Runs entirely in user mode.
+Tested up to VMProtect **3.12.0 on x64 and x32**. Runs entirely in user mode.
 
 ![Architecture](https://img.shields.io/badge/x64_%2B_x32-30363d?style=flat-square) ![Driver](https://img.shields.io/badge/kernel_driver-not_required-2563eb?style=flat-square) [![Release](https://img.shields.io/github/v/release/ivanpotatoes/KozDbg?style=flat-square&color=2563eb)](https://github.com/ivanpotatoes/KozDbg/releases/latest)
 
@@ -22,18 +22,18 @@ Tested up to VMProtect **3.12.0 on x64** and **3.10.1 on x32**. Runs entirely in
 
 I built KozDbg from my research into VMProtect's anti-debug checks. Select the version profile before loading your program, then run it under the debugger. Addresses and syscall numbers are resolved in the target; the profiles do not depend on sample names or fixed addresses.
 
-**No kernel driver is needed, including for the 3.12.0 x64 tests.** Supported kernel-debugger queries are handled from user mode.
+**No kernel driver is needed, including for the 3.12.0 x64 and x32 tests.** Supported kernel-debugger queries are handled from user mode.
 
 ## Download
 
 | Target program | Package | Debugger |
 | :--- | :--- | :--- |
-| 64-bit | [**KozDbg v1.1.2 · x64**](https://github.com/ivanpotatoes/KozDbg/releases/download/v1.1.2/KozDbg-v1.1.2-x64.zip) | x64dbg |
-| 32-bit | [**KozDbg v1.1.2 · x32**](https://github.com/ivanpotatoes/KozDbg/releases/download/v1.1.2/KozDbg-v1.1.2-x32.zip) | x32dbg |
+| 64-bit | [**KozDbg v1.1.3 · x64**](https://github.com/ivanpotatoes/KozDbg/releases/download/v1.1.3/KozDbg-v1.1.3-x64.zip) | x64dbg |
+| 32-bit | [**KozDbg v1.1.3 · x32**](https://github.com/ivanpotatoes/KozDbg/releases/download/v1.1.3/KozDbg-v1.1.3-x32.zip) | x32dbg |
 
 Both packages include the plugin and default INI files. **Updating? Close the debugger, replace the plugin and keep your existing INI files.**
 
-The **3.12.0 x64 query-alignment fix requires the current source build**. The v1.1.2 downloads predate this fix.
+v1.1.3 includes the 3.12.0 query fixes for both debugger builds.
 
 ## Setup
 
@@ -67,17 +67,17 @@ Settings files are created when needed. Each build has its own settings format; 
 | 3.8.0 | `380` | Passed | Passed |
 | 3.9.4 | `394` | Passed | Passed |
 | 3.10.1 | `3101` | Passed | Passed |
-| 3.10.4 | `3101` | Passed | Not yet tested |
-| 3.12.0 | `3101` | Passed | Not yet tested |
+| 3.10.4 | `3101` | Passed | Passed |
+| 3.12.0 | `3101` | Passed | Passed |
 
-The first seven versions were tested on **both architectures**, with a separate profile for each. The 3.10.4 and 3.12.0 x64 tests use the **3.10.1 (`3101`) profile**. Their x32 builds have not been tested yet. x32 testing was performed under WOW64 on 64-bit Windows.
+The first seven versions have separate profiles. The 3.10.4 and 3.12.0 tests use the **3.10.1 (`3101`) profile** on both architectures. x32 testing was performed under WOW64 on 64-bit Windows.
 
 <details>
 <summary><strong>What the tests cover</strong></summary>
 
-The x64 tests used the protected programs from the research. The x32 tests used RiddleGame protected with each listed version, including additional protection options. The GUI opens without manual bypass patches.
+The original seven x64 tests used the protected programs from the research. The original seven x32 tests used RiddleGame with additional protection options; its GUI opened without manual patches.
 
-The 3.10.4 and 3.12.0 x64 MemorySample programs reached the original program entry and completed `--self-test` with exit code 0. The 3.12.0 fix handles valid four-byte-aligned debug-object query outputs that the previous alignment check missed.
+The 3.10.4 and 3.12.0 MemorySample programs completed `--self-test` with exit code 0 under both debugger builds. The 3.12.0 fixes cover four-byte-aligned x64 debug-object outputs and eight-byte WOW64 query outputs.
 
 The 3.9.4 and 3.10.1 x32 runs also passed answer submission, Pause/Resume and user hardware-breakpoint checks. These results cover the tested programs and configurations, not every intermediate VMProtect build.
 
