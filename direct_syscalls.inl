@@ -365,7 +365,8 @@ static bool disarmDirect() {
 }
 static bool emulateQuery(duint process,duint infoClass,duint buffer,duint size,duint returnLength,duint& result) {
  bool port=infoClass==7&&on(1),object=infoClass==0x1e&&on(2);
- if((!port&&!object)||size!=8||(buffer&7)||!writable(buffer,8)||!isSelfHandle(process,false))return false;
+ // NtQueryInformationProcess probes ULONG alignment, even for HANDLE outputs.
+ if((!port&&!object)||size!=8||(buffer&3)||!writable(buffer,8)||!isSelfHandle(process,false))return false;
  // Preserve real kernel validation for invalid pointers such as ReturnLength=1.
  if(returnLength&&((returnLength&3)||!writable(returnLength,4)))return false;
  if(!write(buffer,duint(0)))return false;
